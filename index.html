@@ -126,6 +126,16 @@
         .pub-link  { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: var(--muted); text-decoration: none; transition: color 0.15s; }
         .pub-link:hover { color: var(--text); }
 
+
+        /* ── ARTICLE PREVIEW (OG card) ── */
+        .article-preview { display: block; text-decoration: none; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); transition: border-color 0.2s; color: inherit; }
+        .article-preview:hover { border-color: var(--light); }
+        .article-preview img { width: 100%; aspect-ratio: 5/3; object-fit: cover; display: block; }
+        .ap-body { padding: 1.2rem 1.4rem; }
+        .ap-source { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.45rem; }
+        .ap-title { font-family: var(--serif); font-size: 1rem; font-weight: 700; color: var(--text); line-height: 1.55; margin-bottom: 0.6rem; }
+        .ap-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; margin-bottom: 0.8rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .ap-cta { font-size: 0.78rem; color: var(--light); }
         /* ── ART ── */
         .art-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.55rem; }
         .art-slot { aspect-ratio: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
@@ -151,6 +161,70 @@
             .art-grid { grid-template-columns: repeat(2,1fr); }
             .shorts-wrap iframe { width: 180px; }
         }
+    
+        /* exp-embed: video in academic section */
+        .exp-embed { border-bottom: 1px solid rgba(60,60,75,.8); padding-bottom: 0.5rem; }
+        .exp-embed .vid-wrap { margin-bottom: 0; border-radius: 8px; }
+
+        /* article preview card */
+        .article-preview-card {
+            display: flex;
+            gap: 1.2rem;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--surface);
+            text-decoration: none;
+            transition: border-color 0.18s;
+        }
+        .article-preview-card:hover { border-color: #5A5A6A; }
+        .apc-img-wrap {
+            flex: 0 0 160px;
+            overflow: hidden;
+        }
+        .apc-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: invert(1) hue-rotate(180deg); /* match dark theme */
+        }
+        .apc-body {
+            flex: 1;
+            padding: 1.2rem 1.2rem 1.2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .apc-title {
+            font-family: var(--serif);
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .apc-excerpt {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.75;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .apc-cta {
+            font-size: 0.78rem;
+            color: var(--light);
+            margin-top: auto;
+        }
+        .article-preview-card:hover .apc-cta { color: var(--muted); }
+
+        @media (max-width: 480px) {
+            .article-preview-card { flex-direction: column; }
+            .apc-img-wrap { flex: 0 0 160px; height: 140px; }
+            .apc-body { padding: 1rem; }
+        }
+
     </style>
 </head>
 <body>
@@ -186,6 +260,11 @@
         <div class="exp-row"><span class="eyr">大一</span><span class="eprod">導演基礎短片</span></div>
         <div class="exp-row"><span class="eyr">大二</span><span class="eprod">聯合實習底片短片</span></div>
         <div class="exp-row"><span class="eyr">大三</span><span class="eprod">電影美術聯合碩士班製作</span></div>
+        <div class="exp-embed reveal">
+            <div class="vid-wrap" style="margin-top:0.6rem;">
+                <iframe src="https://www.youtube.com/embed/mbptTaInNVQ" title="電影美術聯合碩士班製作" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
         <div class="exp-row"><span class="eyr">大四</span><span class="eprod">協助畢業製作</span></div>
         <div class="exp-row"><span class="eyr">大五</span><span class="eprod">協助大二聯合實習</span></div>
     </div>
@@ -219,11 +298,15 @@
     <div class="work-item reveal">
         <div class="work-plat">釀電影 · Vol.18 · 2025.02</div>
         <div class="work-name">收錄雜誌的專欄影評：坂本龍一紀念特輯</div>
-        <div class="pub-card">
-            <div class="pub-title">《俘虜》：最後一次，有你的聖誕節</div>
-            <div class="pub-meta">經典影評 · 玄成</div>
-            <a href="https://filmaholic.tw/films/64362739fd897800016ab6f0" target="_blank" rel="noopener" class="pub-link">閱讀文章 →</a>
-        </div>
+        <a href="https://filmaholic.tw/films/64362739fd897800016ab6f0" target="_blank" rel="noopener" class="article-preview">
+            <img src="https://filmaholic.tw/wp-content/uploads/2023/04/f01d7638-ea65-419f-a5b7-d3cac3453084.jpg" alt="《俘虜》影評封面" loading="lazy">
+            <div class="ap-body">
+                <div class="ap-source">釀電影 · filmaholic.tw</div>
+                <div class="ap-title">《俘虜》：最後一次，有你的聖誕節</div>
+                <div class="ap-desc">《俘虜》上映至今，反響不絕於耳，戰爭與愛這兩個最衝突的字眼融入了《俘虜》之中，而俘虜的靈魂就在於〈Merry Christmas Mr. Lawrence〉──每當聽見那陌生的甘美朗旋律，就想起在那遙遠的國度、不知名的戰場上，曾有個人深愛著另一個人。</div>
+                <div class="ap-cta">閱讀全文 →</div>
+            </div>
+        </a>
     </div>
 
     <!-- Instagram -->
@@ -260,6 +343,13 @@
                 style="background:#FFF;border:0;max-width:540px;width:100%;padding:0;">
             </blockquote>
         </div>
+    </div>
+
+    <!-- 碩士班聯合製作 -->
+    <div class="work-item reveal">
+        <div class="work-plat">大三聯合製作 · 電影美術</div>
+        <div class="work-name">電影美術聯合碩士班製作</div>
+        <div class="vid-wrap"><iframe src="https://www.youtube.com/embed/mbptTaInNVQ" title="電影美術聯合碩士班製作" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     </div>
 
     <!-- 攝影課 -->
